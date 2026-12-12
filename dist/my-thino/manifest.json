@@ -1,0 +1,9 @@
+{
+  "id": "my-thino",
+  "name": "My Thino",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.2",
+  "description": "随手记录、每日时段小结与快捷录入的日常首页。",
+  "author": "My Thino",
+  "isDesktopOnly": false
+}

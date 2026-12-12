@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Thino · 首页体验</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="preview/preview.css"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="preview-toolbar">
+    <div class="preview-label"><span class="preview-live-dot"></span><strong>My Thino</strong><span>首页体验 · 示例数据</span></div>
+    <div class="preview-controls"><div class="preview-devices" role="group" aria-label="设备布局"><button type="button" data-device="desktop" aria-pressed="true">电脑</button><button type="button" data-device="phone" aria-pressed="false">手机</button></div><button type="button" id="preview-theme">深色</button><button type="button" id="preview-reset">重置示例</button></div>
+  </div>
+  <div class="preview-frame">
+    <aside class="preview-rail" aria-label="应用导航示意"><div class="preview-gem">◇</div><div class="preview-home-icon" aria-label="首页"></div><div class="preview-files-icon" aria-label="文件"></div><div class="preview-rail-bottom">◌</div></aside>
+    <div class="preview-window"><div class="preview-tabbar"><div class="preview-tab">⌂ <span>日常首页</span><span class="preview-tab-close">×</span></div><span class="preview-vault">我的笔记库</span></div><div id="app"></div></div>
+  </div>
+  <p class="preview-footnote">可以真实录入、编辑、补记和调整设置。体验数据仅保存在此浏览器，不会写入你的 Obsidian 笔记库。</p>
+  <script src="src/core.js"></script><script src="src/home.js"></script><script src="preview/preview.js"></script>
+</body>
+</html>

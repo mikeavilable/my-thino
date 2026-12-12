@@ -1,0 +1,13 @@
+{
+  "name": "my-thino",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An Obsidian daily home for quick notes and daily focus summaries.",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/core.test.cjs tests/plugin.test.cjs",
+    "preview": "node scripts/preview.cjs"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
