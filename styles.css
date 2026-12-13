@@ -1,235 +1,1813 @@
-.my-thino, .my-thino-dialog, .my-thino-settings, .my-thino-capture {
+/* My Thino · Obsidian-safe responsive stylesheet */
+.my-thino,
+.my-thino-dialog,
+.my-thino-settings,
+.my-thino-capture,
+.mh-suggest {
   --mh-bg: var(--background-primary, #f8f7f5);
   --mh-panel: var(--background-primary-alt, #ffffff);
   --mh-soft: var(--background-secondary, #f0eeeb);
+  --mh-hover: var(--background-modifier-hover, color-mix(in srgb, var(--mh-fg) 6%, transparent));
   --mh-fg: var(--text-normal, #36333d);
-  --mh-muted: var(--text-muted, #85808e);
-  --mh-faint: var(--text-faint, #aaa4b0);
-  --mh-line: var(--background-modifier-border, #e9e5e9);
+  --mh-muted: var(--text-muted, color-mix(in srgb, var(--mh-fg) 68%, var(--mh-bg)));
+  /* Neutral faint derived from muted/bg so themes tinting --text-faint never bleed red everywhere */
+  --mh-faint: color-mix(in srgb, var(--mh-muted) 72%, var(--mh-bg));
+  --mh-line: var(--background-modifier-border, #e5e2e8);
   --mh-accent: var(--interactive-accent, #8668b1);
-  --mh-on-accent: var(--text-on-accent, #fff);
-  --mh-accent-soft: color-mix(in srgb, var(--mh-accent) 9%, var(--mh-panel));
-  --mh-error: var(--text-error, #b6475b);
+  --mh-on-accent: var(--text-on-accent, #ffffff);
+  --mh-accent-soft: color-mix(in srgb, var(--mh-accent) 13%, transparent);
+  --mh-accent-border: color-mix(in srgb, var(--mh-accent) 36%, var(--mh-line));
+  --mh-error: var(--text-error, #cf4858);
   --mh-font: var(--font-interface, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif);
-  color: var(--mh-fg); font-family: var(--mh-font); font-size: 14px; line-height: 1.65;
+  color: var(--mh-fg);
+  font-family: var(--mh-font);
+  font-size: 14px;
+  line-height: 1.65;
 }
-.my-thino *, .my-thino-dialog *, .my-thino-settings *, .my-thino-capture * { box-sizing: border-box; }
-.my-thino [hidden], .my-thino-dialog [hidden] { display: none !important; }
-.my-thino { container: mh-home / inline-size; width: 100%; max-width: 1240px; padding: 0 36px 40px; margin: 0 auto; min-height: 100%; }
-.my-thino-view { padding: 0 !important; overflow-y: auto; }
-.my-thino h1, .my-thino h2, .my-thino h3, .my-thino-dialog h2, .my-thino-dialog h3, .my-thino-settings h3 { color: var(--mh-fg); font-family: var(--mh-font); margin: 0; font-weight: 550; line-height: 1.5; letter-spacing: -.02em; }
-.my-thino h2, .my-thino-dialog h3, .my-thino-settings h3 { font-size: 16px; }
-.my-thino svg, .my-thino-dialog svg, .my-thino-settings svg, .my-thino-capture svg { width: 18px; height: 18px; flex: 0 0 auto; vertical-align: middle; }
-.my-thino button, .my-thino-dialog button, .my-thino-settings button, .my-thino-capture button { font-family: var(--mh-font); font-size: inherit; font-weight: 400; box-shadow: none; cursor: pointer; touch-action: manipulation; }
-.my-thino button:disabled, .my-thino-dialog button:disabled, .my-thino-settings button:disabled, .my-thino-capture button:disabled { opacity: .5; cursor: wait; }
-.mh-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--mh-line); color: var(--mh-fg); background: var(--mh-panel); white-space: nowrap; transition: background .12s ease, border-color .12s ease; }
-.mh-button:hover { background: var(--mh-soft); }
-.mh-button.mh-primary { color: var(--mh-on-accent); background: var(--mh-accent); border-color: var(--mh-accent); padding: 10px 19px; }
-.mh-button.mh-primary:hover { background: color-mix(in srgb, var(--mh-accent) 88%, var(--mh-fg)); }
-.mh-button.mh-quiet { border-color: transparent; background: transparent; }
-.mh-button.mh-quiet:hover { background: var(--mh-soft); }
-.mh-button.mh-icon-button { padding: 7px; min-width: 34px; min-height: 34px; border-color: transparent; background: transparent; color: var(--mh-muted); }
-.mh-button.mh-icon-button:hover { color: var(--mh-fg); background: var(--mh-soft); }
-.mh-muted { color: var(--mh-muted); font-size: 12px; }
-.mh-topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 21px 0; border-bottom: 1px solid var(--mh-line); }
-.mh-brand { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .12em; }
-.mh-brand .mh-muted { letter-spacing: .03em; }
-.mh-brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: var(--mh-accent-soft); color: var(--mh-accent); }
-.mh-brand-divider { color: var(--mh-line); margin: 0 2px; font-weight: 400; }
-.mh-toolbar { display: flex; align-items: center; gap: 8px; }
-.mh-toolbar .mh-button { font-size: 12px; }
-.mh-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; padding: 36px 0 30px; }
-.mh-eyebrow { color: var(--mh-muted); font-size: 11px; letter-spacing: .1em; }
-.mh-intro h1 { font-size: clamp(24px, 2.5vw, 32px); font-weight: 550; margin: 8px 0 5px; letter-spacing: -.045em; }
-.mh-subtitle { margin: 5px 0 0; color: var(--mh-muted); font-size: 13px; }
-.mh-date-nav { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; padding-bottom: 3px; }
-.mh-date-nav .mh-today { font-size: 12px; color: var(--mh-accent); margin-left: 5px; }
-.mh-date-input { font-family: var(--mh-font); color: var(--mh-fg); background: transparent; border: none; border-bottom: 1px solid transparent; padding: 6px 3px; width: 123px; font-size: 12px; min-width: 0; box-shadow: none; }
-.mh-date-input:focus { border-bottom-color: var(--mh-accent); }
-.mh-date-input::-webkit-calendar-picker-indicator { opacity: .45; }
-.mh-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
-.mh-main-column { min-width: 0; }
-.mh-composer { background: var(--mh-panel); border: 1px solid var(--mh-line); border-radius: 14px; padding: 19px 21px 13px; box-shadow: 0 3px 14px color-mix(in srgb, var(--mh-fg) 2%, transparent); }
-.mh-composer:focus-within { border-color: color-mix(in srgb, var(--mh-accent) 45%, var(--mh-line)); }
-.mh-composer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
-.mh-tabs { display: flex; gap: 5px; align-items: center; }
-.mh-tabs .mh-tab { font-size: 12px; padding: 6px 10px; min-height: 32px; background: transparent; border-color: transparent; color: var(--mh-muted); }
-.mh-tabs .mh-tab svg { width: 15px; height: 15px; }
-.mh-tabs .mh-tab[aria-pressed=true] { color: var(--mh-accent); background: var(--mh-accent-soft); }
-.mh-composer-label { color: var(--mh-faint); font-size: 11px; text-align: right; }
-.mh-composer-input { width: 100%; min-height: 113px; resize: vertical; border: none !important; background: transparent !important; color: var(--mh-fg); padding: 3px 0; box-shadow: none !important; font: 14px/1.9 var(--mh-font); outline: none; }
-.mh-composer-input::placeholder { color: var(--mh-faint); opacity: 1; }
-.mh-composer-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--mh-line); }
-.mh-compose-hint { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--mh-muted); }
-.mh-compose-hint svg { width: 14px; height: 14px; }
-.mh-compose-submit { display: flex; align-items: center; gap: 12px; }
-.mh-char-count { color: var(--mh-faint); font-size: 11px; }
-.mh-composer-footer .mh-button { font-size: 12px; min-height: 37px; }
-.mh-feedback { font-size: 12px; min-height: 0; color: var(--mh-muted); overflow-wrap: anywhere; }
-.mh-feedback:not(:empty) { margin-top: 9px; }
-.mh-feedback.is-error { color: var(--mh-error); }
-.mh-composer-period { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-.mh-action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 13px 0 23px; }
-.mh-action-bar-label { color: var(--mh-faint); font-size: 11px; margin-right: 2px; }
-.mh-action-chip.mh-button { color: var(--mh-muted); min-height: 29px; padding: 4px 8px; border-color: transparent; background: transparent; font-size: 11px; }
-.mh-action-chip svg { width: 13px; height: 13px; }
-.mh-action-chip.is-active, .mh-action-chip:hover { color: var(--mh-accent); background: var(--mh-accent-soft); }
-.mh-journal-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
-.mh-section-heading { display: flex; align-items: center; gap: 10px; }
-.mh-note-count { font-size: 11px; color: var(--mh-muted); background: var(--mh-soft); border-radius: 6px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
-.mh-search-wrap { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--mh-faint); }
-.mh-search-wrap svg { width: 14px; height: 14px; }
-.mh-search { width: 135px; min-width: 0; font: 12px var(--mh-font); color: var(--mh-fg); border: none; padding: 6px 0; background: transparent; box-shadow: none; }
-.mh-search::placeholder { color: var(--mh-faint); }
-.mh-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 21px; }
-.mh-scope-buttons, .mh-tags { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-.mh-scope.mh-button { border: none; background: transparent; color: var(--mh-muted); font-size: 11px; padding: 4px 9px; min-height: 28px; }
-.mh-scope.mh-button[aria-pressed=true] { color: var(--mh-fg); background: var(--mh-soft); }
-.mh-tag.mh-button { background: transparent; border: none; color: var(--mh-muted); padding: 3px 6px; min-height: 27px; font-size: 11px; }
-.mh-tag.mh-button[aria-pressed=true] { color: var(--mh-accent); background: var(--mh-accent-soft); }
-.mh-day-divider { display: flex; align-items: center; gap: 12px; color: var(--mh-muted); font-size: 11px; margin: 20px 0 12px; }
-.mh-day-divider:first-child { margin-top: 0; }
-.mh-day-line { height: 1px; flex: 1; background: var(--mh-line); }
-.mh-memo { background: var(--mh-panel); border: 1px solid var(--mh-line); border-radius: 12px; padding: 15px 20px 18px; margin: 0 0 12px; }
-.mh-memo-top { display: flex; justify-content: space-between; align-items: center; margin: -3px -7px 5px 0; }
-.mh-memo-time { display: flex; align-items: center; gap: 8px; color: var(--mh-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
-.mh-dot { width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--mh-accent) 55%, var(--mh-panel)); }
-.mh-memo-actions { display: flex; align-items: center; gap: 1px; }
-.mh-memo-actions .mh-icon-button { min-width: 29px; min-height: 29px; padding: 6px; color: var(--mh-faint); }
-.mh-memo-actions svg { width: 14px; height: 14px; }
-.mh-markdown { font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; }
+
+.my-thino *,
+.my-thino-dialog *,
+.my-thino-settings *,
+.my-thino-capture *,
+.mh-suggest * {
+  box-sizing: border-box;
+}
+
+.my-thino [hidden],
+.my-thino-dialog [hidden] {
+  display: none !important;
+}
+
+.my-thino {
+  container: mh-home / inline-size;
+  width: 100%;
+  max-width: 1280px;
+  padding: 0 28px 40px;
+  margin: 0 auto;
+  min-height: 100%;
+  background: var(--mh-bg);
+}
+
+.my-thino-view {
+  padding: 0 !important;
+  overflow-y: auto;
+  background: var(--background-primary);
+}
+
+.my-thino h1,
+.my-thino h2,
+.my-thino h3,
+.my-thino-dialog h2,
+.my-thino-dialog h3,
+.my-thino-settings h3 {
+  color: var(--mh-fg);
+  font-family: var(--mh-font);
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.my-thino h2,
+.my-thino-dialog h3,
+.my-thino-settings h3 {
+  font-size: 15px;
+}
+
+.my-thino svg,
+.my-thino-dialog svg,
+.my-thino-settings svg,
+.my-thino-capture svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+/* Shield all buttons from Obsidian's global `button { height: var(--input-height); ... }` */
+.my-thino button,
+.my-thino-dialog button,
+.my-thino-settings button,
+.my-thino-capture button {
+  height: auto;
+  min-height: 0;
+  line-height: 1.4;
+  font-family: var(--mh-font);
+  font-size: inherit;
+  font-weight: 450;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--mh-fg);
+}
+
+.my-thino button:disabled,
+.my-thino-dialog button:disabled,
+.my-thino-settings button:disabled,
+.my-thino-capture button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.my-thino button.mh-button,
+.my-thino-dialog button.mh-button,
+.my-thino-settings button.mh-button,
+.my-thino-capture button.mh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: auto;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--mh-line);
+  color: var(--mh-fg);
+  background: var(--mh-panel);
+  white-space: nowrap;
+  box-shadow: none;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.my-thino button.mh-button:hover,
+.my-thino-dialog button.mh-button:hover,
+.my-thino-settings button.mh-button:hover,
+.my-thino-capture button.mh-button:hover {
+  background: var(--mh-hover);
+}
+
+.my-thino button.mh-button.mh-primary,
+.my-thino-dialog button.mh-button.mh-primary,
+.my-thino-settings button.mh-button.mh-primary,
+.my-thino-capture button.mh-button.mh-primary {
+  color: var(--mh-on-accent);
+  background: var(--mh-accent);
+  border-color: var(--mh-accent);
+  padding: 7px 16px;
+  font-weight: 500;
+}
+
+.my-thino button.mh-button.mh-primary:hover,
+.my-thino-dialog button.mh-button.mh-primary:hover,
+.my-thino-settings button.mh-button.mh-primary:hover,
+.my-thino-capture button.mh-button.mh-primary:hover {
+  background: color-mix(in srgb, var(--mh-accent) 88%, var(--mh-fg));
+}
+
+.my-thino button.mh-button.mh-danger,
+.my-thino-dialog button.mh-button.mh-danger {
+  color: #ffffff;
+  background: var(--mh-error);
+  border-color: var(--mh-error);
+  padding: 7px 16px;
+}
+
+.my-thino button.mh-button.mh-quiet,
+.my-thino-dialog button.mh-button.mh-quiet,
+.my-thino-settings button.mh-button.mh-quiet,
+.my-thino-capture button.mh-button.mh-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--mh-muted);
+}
+
+.my-thino button.mh-button.mh-quiet:hover,
+.my-thino-dialog button.mh-button.mh-quiet:hover,
+.my-thino-settings button.mh-button.mh-quiet:hover,
+.my-thino-capture button.mh-button.mh-quiet:hover {
+  color: var(--mh-fg);
+  background: var(--mh-hover);
+}
+
+.my-thino button.mh-button.mh-icon-button,
+.my-thino-dialog button.mh-button.mh-icon-button,
+.my-thino-settings button.mh-button.mh-icon-button,
+.my-thino-capture button.mh-button.mh-icon-button {
+  padding: 6px;
+  min-width: 32px;
+  min-height: 32px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--mh-muted);
+}
+
+.my-thino button.mh-button.mh-icon-button:hover,
+.my-thino-dialog button.mh-button.mh-icon-button:hover,
+.my-thino-settings button.mh-button.mh-icon-button:hover,
+.my-thino-capture button.mh-button.mh-icon-button:hover {
+  color: var(--mh-fg);
+  background: var(--mh-hover);
+}
+
+.my-thino button.mh-danger-icon:hover {
+  color: var(--mh-error) !important;
+}
+
+.mh-muted {
+  color: var(--mh-muted);
+  font-size: 12px;
+}
+
+.mh-eyebrow {
+  color: var(--mh-faint);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Compact Top Bar + Month-View Date Picker Popover */
+.mh-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  padding: 16px 0 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--mh-line);
+}
+
+.mh-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mh-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--mh-accent-soft);
+  color: var(--mh-accent);
+  flex-shrink: 0;
+}
+
+.mh-brand-meta {
+  min-width: 0;
+}
+
+.mh-date-heading {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--mh-fg);
+}
+
+.mh-stats-line {
+  font-size: 12px;
+  color: var(--mh-muted);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mh-top-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mh-date-picker-wrap {
+  position: relative;
+}
+
+.mh-date-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: 9px;
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+}
+
+.my-thino .mh-date-nav button.mh-icon-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px;
+}
+
+.my-thino .mh-date-nav button.mh-date-trigger {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mh-fg);
+  border-radius: 6px;
+}
+
+.my-thino .mh-date-nav button.mh-date-trigger svg {
+  width: 14px;
+  height: 14px;
+  color: var(--mh-muted);
+}
+
+.my-thino .mh-date-nav button.mh-date-trigger[aria-expanded="true"] {
+  background: var(--mh-accent-soft);
+  color: var(--mh-accent);
+}
+
+.my-thino .mh-date-nav button.mh-date-trigger[aria-expanded="true"] svg {
+  color: var(--mh-accent);
+}
+
+.my-thino .mh-date-nav button.mh-today {
+  font-size: 12px;
+  color: var(--mh-accent);
+  min-height: 28px;
+  padding: 4px 8px;
+}
+
+.mh-date-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 286px;
+  padding: 13px 14px 11px;
+  border-radius: 12px;
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.28);
+  z-index: 80;
+}
+
+.mh-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.my-thino .mh-pop-head button.mh-icon-button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 4px;
+}
+
+.mh-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mh-line);
+}
+
+.my-thino button.mh-pop-action {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 3px 8px;
+  color: var(--mh-accent);
+}
+
+.mh-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.my-thino .mh-toolbar button.mh-button {
+  font-size: 12px;
+}
+
+/* Main Two-Column Grid */
+.mh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.mh-main-column {
+  min-width: 0;
+}
+
+/* Pure Memos Composer */
+.mh-composer {
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+  border-radius: 12px;
+  padding: 13px 16px 12px;
+  margin-bottom: 18px;
+  transition: border-color 0.15s ease;
+}
+
+.mh-composer:focus-within {
+  border-color: var(--mh-accent-border);
+}
+
+.mh-composer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.mh-composer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--mh-accent);
+}
+
+.mh-composer-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mh-composer-label {
+  color: var(--mh-faint);
+  font-size: 11px;
+  text-align: right;
+}
+
+.my-thino textarea.mh-composer-input {
+  display: block;
+  width: 100%;
+  min-height: 78px;
+  height: auto;
+  resize: vertical;
+  border: none !important;
+  background: transparent !important;
+  color: var(--mh-fg);
+  padding: 2px 0;
+  box-shadow: none !important;
+  font: 14px/1.75 var(--mh-font);
+  outline: none;
+}
+
+.my-thino textarea.mh-composer-input::placeholder {
+  color: var(--mh-faint);
+  opacity: 1;
+}
+
+.mh-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 1px solid var(--mh-line);
+}
+
+.mh-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.my-thino button.mh-action-chip {
+  color: var(--mh-muted);
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: transparent;
+  background: transparent;
+  font-size: 12px;
+}
+
+.my-thino button.mh-action-chip svg {
+  width: 13px;
+  height: 13px;
+}
+
+.my-thino button.mh-action-chip.is-active,
+.my-thino button.mh-action-chip:hover {
+  color: var(--mh-accent);
+  background: var(--mh-accent-soft);
+}
+
+.mh-compose-submit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.mh-char-count {
+  color: var(--mh-faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.my-thino .mh-composer-footer button.mh-primary {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 6px 14px;
+}
+
+.mh-feedback {
+  font-size: 12px;
+  min-height: 0;
+  color: var(--mh-muted);
+  overflow-wrap: anywhere;
+}
+
+.mh-feedback:not(:empty) {
+  margin-top: 8px;
+}
+
+.mh-feedback.is-error {
+  color: var(--mh-error);
+}
+
+/* Journal Feed Controls */
+.mh-journal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.mh-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mh-note-count {
+  font-size: 11px;
+  color: var(--mh-muted);
+  background: var(--mh-soft);
+  border: 1px solid var(--mh-line);
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 180px;
+  max-width: 280px;
+  flex: 1 1 200px;
+  color: var(--mh-faint);
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+  border-radius: 8px;
+  padding: 0 10px;
+  transition: border-color 0.12s ease;
+}
+
+.mh-search-wrap:focus-within {
+  border-color: var(--mh-accent-border);
+  color: var(--mh-muted);
+}
+
+.mh-search-wrap svg {
+  width: 14px;
+  height: 14px;
+}
+
+.my-thino input[type="search"].mh-search {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  font: 12px var(--mh-font);
+  color: var(--mh-fg);
+  border: none !important;
+  padding: 4px 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.my-thino input[type="search"].mh-search::placeholder {
+  color: var(--mh-faint);
+  opacity: 1;
+}
+
+.mh-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mh-scope-buttons,
+.mh-source-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.my-thino button.mh-scope,
+.my-thino button.mh-source-pill {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mh-muted);
+  font-size: 12px;
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: 7px;
+}
+
+.my-thino button.mh-scope[aria-pressed="true"] {
+  color: var(--mh-fg);
+  background: var(--mh-soft);
+  border-color: var(--mh-line);
+  font-weight: 500;
+}
+
+.my-thino button.mh-source-pill[aria-pressed="true"] {
+  color: var(--mh-accent);
+  background: var(--mh-accent-soft);
+  border-color: transparent;
+  font-weight: 500;
+}
+
+.mh-active-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mh-active-filters:not(:empty) {
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: var(--mh-soft);
+  border: 1px solid var(--mh-line);
+}
+
+.my-thino button.mh-clear-filter {
+  font-size: 11px;
+  min-height: 24px;
+  padding: 2px 7px;
+}
+
+.mh-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mh-tags:not(:empty) {
+  margin-bottom: 14px;
+}
+
+.my-thino button.mh-tag {
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+  color: var(--mh-muted);
+  padding: 3px 8px;
+  min-height: 26px;
+  border-radius: 999px;
+  font-size: 11px;
+  gap: 5px;
+}
+
+.my-thino button.mh-tag:hover {
+  border-color: var(--mh-accent-border);
+  color: var(--mh-fg);
+}
+
+.my-thino button.mh-tag[aria-pressed="true"] {
+  color: var(--mh-accent);
+  background: var(--mh-accent-soft);
+  border-color: var(--mh-accent-border);
+}
+
+.mh-tag-count {
+  font-size: 10px;
+  color: var(--mh-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.my-thino button.mh-tag.mh-tag-more {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* Timeline */
+.mh-day-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+
+.mh-day-divider:first-child {
+  margin-top: 2px;
+}
+
+.my-thino button.mh-day-divider-btn {
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  color: var(--mh-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.my-thino button.mh-day-divider-btn:hover {
+  color: var(--mh-fg);
+  background: var(--mh-hover);
+}
+
+.mh-day-line {
+  height: 1px;
+  flex: 1;
+  background: var(--mh-line);
+}
+
+.my-thino button.mh-day-open {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 4px;
+  color: var(--mh-faint);
+}
+
+.mh-memo {
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+  border-radius: 11px;
+  padding: 12px 16px 14px;
+  margin: 0 0 10px;
+  transition: border-color 0.12s ease;
+}
+
+.mh-memo:hover {
+  border-color: color-mix(in srgb, var(--mh-fg) 16%, var(--mh-line));
+}
+
+.mh-memo.is-archive {
+  border-left: 3px solid color-mix(in srgb, var(--mh-accent) 45%, var(--mh-line));
+}
+
+.mh-memo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: -2px -4px 6px 0;
+}
+
+.mh-memo-time {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mh-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mh-accent) 65%, var(--mh-panel));
+  flex-shrink: 0;
+}
+
+.mh-badge {
+  font-size: 10px;
+  line-height: 1.3;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--mh-soft);
+  color: var(--mh-muted);
+  border: 1px solid var(--mh-line);
+}
+
+.mh-memo-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.72;
+  transition: opacity 0.12s ease;
+}
+
+.mh-memo:hover .mh-memo-actions,
+.mh-memo:focus-within .mh-memo-actions {
+  opacity: 1;
+}
+
+.my-thino .mh-memo-actions button.mh-icon-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 5px;
+  color: var(--mh-muted);
+}
+
+.mh-memo-actions svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mh-memo-body {
+  position: relative;
+}
+
+.mh-memo-body.is-clamped .mh-markdown {
+  max-height: 230px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+.my-thino button.mh-expand-btn {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--mh-accent);
+  min-height: 26px;
+  padding: 3px 8px;
+}
+
+.my-thino button.mh-expand-btn svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.15s ease;
+}
+
+.mh-memo-body.is-expanded .mh-expand-btn svg {
+  transform: rotate(180deg);
+}
+
+.mh-markdown {
+  font-size: 13.5px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  color: var(--mh-fg);
+}
+
 .mh-markdown > :first-child { margin-top: 0; }
 .mh-markdown > :last-child { margin-bottom: 0; }
-.mh-markdown p { margin: 7px 0; }
-.mh-markdown ul, .mh-markdown ol { padding-left: 22px; }
-.mh-markdown .tag, .mh-preview-tag { color: var(--mh-accent); font-size: 12px; }
-.mh-markdown a { color: var(--mh-accent); }
-.mh-markdown code { background: var(--mh-soft); border-radius: 4px; padding: 1px 4px; font-size: .9em; }
-.mh-markdown pre { overflow-x: auto; background: var(--mh-soft); padding: 12px; border-radius: 7px; }
-.mh-markdown pre code { padding: 0; }
-.mh-markdown img { max-width: 100%; height: auto; border-radius: 7px; }
-.mh-aside { position: sticky; top: 22px; }
-.mh-recap { background: var(--mh-panel); border: 1px solid var(--mh-line); border-radius: 14px; padding: 20px 18px 15px; }
-.mh-recap-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 19px; }
-.mh-recap-heading h2 { font-size: 16px; margin-top: 5px; }
-.mh-recap-heading .mh-eyebrow { font-size: 10px; color: var(--mh-faint); letter-spacing: .14em; }
-.mh-period-slots { display: flex; flex-direction: column; gap: 11px; }
-.mh-period-slot.mh-button { position: relative; display: block; text-align: left; border: 1px solid var(--mh-line); border-radius: 10px; padding: 13px; white-space: normal; width: 100%; color: var(--mh-fg); background: transparent; }
-.mh-period-slot:hover { background: var(--mh-accent-soft); border-color: color-mix(in srgb, var(--mh-accent) 25%, var(--mh-line)); }
-.mh-slot-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.mh-slot-title { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; }
-.mh-slot-symbol { display: flex; align-items: center; }
-.mh-slot-symbol svg { width: 16px; height: 16px; }
-.mh-slot-0 { color: var(--color-orange, #bf9559); }
-.mh-slot-1 { color: var(--color-yellow, #b09b55); }
+.mh-markdown p { margin: 6px 0; }
+.mh-markdown h1, .mh-markdown h2, .mh-markdown h3, .mh-markdown h4 { font-size: 14px; margin: 10px 0 4px; }
+.mh-markdown ul, .mh-markdown ol { padding-left: 20px; margin: 6px 0; }
+
+.mh-markdown .tag,
+.mh-preview-tag {
+  color: var(--mh-accent);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mh-markdown a,
+.mh-markdown-inline a {
+  color: var(--mh-accent);
+  text-decoration: none;
+}
+
+.mh-markdown a:hover,
+.mh-markdown-inline a:hover {
+  text-decoration: underline;
+}
+
+.mh-markdown code {
+  background: var(--mh-soft);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}
+
+.mh-markdown pre {
+  overflow-x: auto;
+  background: var(--mh-soft);
+  padding: 10px 12px;
+  border-radius: 7px;
+  margin: 8px 0;
+}
+
+.mh-markdown pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.mh-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 7px;
+}
+
+.mh-markdown-inline p {
+  margin: 0;
+}
+
+/* Right Sticky Sidebar */
+.mh-aside {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mh-side-card {
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+
+.mh-side-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mh-side-head h2 {
+  font-size: 15px;
+  margin-top: 3px;
+}
+
+.mh-side-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Daily Tasks Card + Integrated Inline Periods */
+.mh-progress-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mh-accent);
+  background: var(--mh-accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mh-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--mh-soft);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.mh-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mh-accent);
+  transition: width 0.2s ease;
+}
+
+.mh-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mh-task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mh-task-row.is-done .mh-task-text {
+  text-decoration: line-through;
+  color: var(--mh-faint);
+}
+
+.my-thino input[type="checkbox"].mh-task-checkbox {
+  margin: 3px 0 0;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--mh-accent);
+}
+
+.mh-task-bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mh-faint);
+  margin: 8px 5px 0;
+  flex-shrink: 0;
+}
+
+.mh-task-body {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.mh-task-notes {
+  font-size: 11.5px;
+  color: var(--mh-muted);
+  margin-top: 2px;
+  white-space: pre-wrap;
+}
+
+.mh-task-empty {
+  font-size: 12px;
+  color: var(--mh-muted);
+  padding: 4px 0;
+}
+
+/* Inline Periods inside "今天做的事情" */
+.mh-inline-periods {
+  border-top: 1px dashed var(--mh-line);
+  padding-top: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mh-inline-periods-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.mh-inline-periods-title {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--mh-faint);
+  letter-spacing: 0.04em;
+}
+
+.mh-period-inline-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.mh-period-inline-row:hover,
+.mh-period-inline-row:focus-visible {
+  background: var(--mh-hover);
+  outline: none;
+}
+
+.mh-period-inline-name {
+  font-weight: 550;
+  color: var(--mh-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mh-period-inline-val {
+  flex: 1;
+  min-width: 0;
+  color: var(--mh-fg);
+  overflow-wrap: anywhere;
+}
+
+.mh-period-inline-val.is-empty {
+  color: var(--mh-faint);
+  font-size: 12px;
+}
+
+.mh-period-inline-edit {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mh-faint);
+  opacity: 0;
+  margin-top: 2px;
+  transition: opacity 0.12s ease;
+}
+
+.mh-period-inline-edit svg {
+  width: 13px;
+  height: 13px;
+}
+
+.mh-period-inline-row:hover .mh-period-inline-edit,
+.mh-period-inline-row:focus-visible .mh-period-inline-edit {
+  opacity: 1;
+}
+
+.mh-period-inline-form {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border-radius: 8px;
+  background: var(--mh-soft);
+  border: 1px solid var(--mh-accent-border);
+}
+
+.mh-period-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--mh-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.my-thino input[type="text"].mh-period-inline-input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  border: none !important;
+  background: transparent !important;
+  color: var(--mh-fg);
+  padding: 2px 4px;
+  font: 13px var(--mh-font);
+  box-shadow: none !important;
+  outline: none;
+}
+
+.my-thino input[type="text"].mh-period-inline-input::placeholder {
+  color: var(--mh-faint);
+  opacity: 1;
+}
+
+.my-thino button.mh-period-inline-ok,
+.my-thino button.mh-period-inline-cancel {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 4px;
+}
+
+.my-thino button.mh-period-inline-ok {
+  color: var(--mh-accent);
+}
+
+.mh-slot-symbol {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.mh-slot-symbol svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mh-slot-0 { color: var(--color-orange, #d09a52); }
+.mh-slot-1 { color: var(--color-yellow, #c2a74e); }
 .mh-slot-2 { color: var(--mh-accent); }
-.mh-slot-range { font-size: 10px; color: var(--mh-faint); white-space: nowrap; }
-.mh-slot-content { color: var(--mh-muted); font-size: 12px; line-height: 1.75; white-space: pre-wrap; margin-top: 10px; padding-right: 7px; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.mh-slot-content.is-empty { color: var(--mh-faint); font-size: 11px; }
-.mh-slot-check { display: block; text-align: right; height: 15px; color: var(--mh-accent); opacity: .65; }
-.mh-slot-check svg { width: 12px; height: 12px; }
-.mh-recap-footer { border-top: 1px solid var(--mh-line); margin-top: 18px; padding-top: 13px; color: var(--mh-faint); font-size: 10px; }
-.mh-open-note.mh-button { width: 100%; margin-top: 14px; min-height: 42px; background: transparent; font-size: 12px; color: var(--mh-muted); border-color: transparent; }
-.mh-open-note.mh-button:hover { background: var(--mh-soft); }
-.mh-local-note { display: flex; justify-content: center; color: var(--mh-faint); font-size: 10px; margin-top: 2px; }
-.mh-empty { text-align: center; padding: 45px 14px; color: var(--mh-faint); border: 1px dashed var(--mh-line); border-radius: 12px; }
-.mh-empty > svg { width: 28px; height: 28px; margin-bottom: 10px; opacity: .7; }
-.mh-empty h3 { font-size: 14px; color: var(--mh-muted); font-weight: 400; }
-.mh-empty p { font-size: 12px; margin: 5px 0; }
-.mh-load-more.mh-button { display: flex; margin: 22px auto; color: var(--mh-muted); background: transparent; border-color: transparent; font-size: 12px; }
-.my-thino-dialog { border: 1px solid var(--mh-line); border-radius: 16px; padding: 0; background: var(--mh-panel); color: var(--mh-fg); width: min(580px, calc(100% - 28px)); max-width: none; max-height: calc(100dvh - 50px); overflow-y: auto; box-shadow: 0 24px 100px #0002; }
-.my-thino-dialog::backdrop { background: #18131e55; backdrop-filter: blur(3px); }
-.mh-dialog-panel { padding: 24px; }
-.mh-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
-.mh-dialog-heading h2 { font-size: 19px; }
-.mh-field { display: flex; flex-direction: column; gap: 7px; margin: 14px 0; }
-.mh-field-name { font-size: 13px; color: var(--mh-fg); }
-.mh-input, .mh-select { border: 1px solid var(--mh-line); background: var(--mh-bg); color: var(--mh-fg); border-radius: 7px; padding: 9px 10px; min-width: 0; width: 100%; font: 13px/1.5 var(--mh-font); box-shadow: none; }
-.mh-select { width: auto; }
-.mh-input:focus, .mh-select:focus { border-color: var(--mh-accent); }
-.mh-textarea { display: block; width: 100%; resize: vertical; min-height: 150px; font: 14px/1.8 var(--mh-font); border: 1px solid var(--mh-line); border-radius: 8px; background: var(--mh-bg); color: var(--mh-fg); padding: 12px; margin: 15px 0 7px; box-shadow: none; }
-.mh-capture-context { font-size: 12px; color: var(--mh-muted); }
-.mh-capture-footer, .mh-settings-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
-.mh-settings-footer { justify-content: flex-end; }
-.mh-toggle { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 7px 0; }
-.mh-toggle input { width: 16px; height: 16px; accent-color: var(--mh-accent); }
-.mh-settings-section { border-top: 1px solid var(--mh-line); margin-top: 21px; padding-top: 20px; }
-.mh-settings-section > p { margin: 7px 0 16px; }
-.mh-setting-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 9px; }
-.mh-period-setting { display: grid; grid-template-columns: minmax(60px, 1fr) minmax(78px, 1fr) auto minmax(78px, 1fr) 32px; gap: 6px; align-items: center; }
-.mh-period-setting input { width: 100%; font-size: 12px; padding: 8px 6px; }
-.mh-action-setting { border: 1px solid var(--mh-line); border-radius: 9px; padding: 11px; }
-.mh-action-setting-top { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
-.mh-action-setting textarea { resize: vertical; min-height: 70px; }
-.mh-quick-list { display: flex; flex-direction: column; gap: 5px; }
-.mh-quick-item.mh-button { display: flex; width: 100%; justify-content: flex-start; text-align: left; border: 0; background: transparent; padding: 12px; gap: 13px; white-space: normal; }
-.mh-quick-item:hover { background: var(--mh-accent-soft); }
-.mh-quick-symbol { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; color: var(--mh-accent); background: var(--mh-accent-soft); }
-.mh-quick-words { display: flex; flex-direction: column; flex: 1; gap: 3px; }
-.mh-quick-words strong { font-weight: 500; font-size: 14px; }
-.mh-quick-words small { font-size: 12px; color: var(--mh-muted); }
-.mh-quick-item > svg { color: var(--mh-faint); width: 15px; }
-@container mh-home (max-width: 800px) {
-  .mh-hero { flex-wrap: wrap; align-items: flex-start; padding: 25px 0; gap: 17px; }
-  .mh-intro h1 { font-size: 27px; }
-  .mh-grid { display: flex; flex-direction: column; gap: 0; }
-  .mh-main-column, .mh-aside { display: contents; }
-  .mh-composer { order: 1; width: 100%; }
-  .mh-action-bar { order: 2; }
-  .mh-recap { order: 3; width: 100%; margin-bottom: 25px; }
-  .mh-journal { order: 4; width: 100%; }
-  .mh-open-note { order: 5; }
-  .mh-local-note { order: 6; width: 100%; }
-  .mh-recap-heading { margin-bottom: 12px; }
-  .mh-slot-check { position: absolute; right: 12px; bottom: 12px; }
-  .mh-slot-content { padding-right: 14px; margin-top: 6px; }
-  .mh-period-slot.mh-button { padding: 12px; }
-  .mh-period-slots { gap: 8px; }
+
+.mh-task-add-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--mh-line);
 }
-@container mh-home (max-width: 450px) {
-  .mh-topbar { padding: 14px 0; gap: 5px; }
-  .mh-brand { font-size: 10px; gap: 7px; letter-spacing: .06em; }
-  .mh-brand > .mh-muted, .mh-brand-divider { display: none; }
-  .mh-toolbar { gap: 3px; }
-  .mh-toolbar .mh-button { font-size: 11px; padding: 6px 8px; }
-  .mh-hero { padding: 23px 0; }
-  .mh-intro h1 { font-size: 26px; }
-  .mh-subtitle { font-size: 11px; }
-  .mh-date-nav { width: 100%; }
-  .mh-date-nav .mh-today { margin-left: auto; }
-  .mh-composer { padding: 14px 15px 12px; }
-  .mh-composer-top { margin-bottom: 11px; }
-  .mh-composer-label { display: none; }
-  .mh-composer-input { min-height: 120px; }
-  .mh-compose-hint { font-size: 10px; gap: 5px; }
-  .mh-compose-hint svg { display: none; }
-  .mh-composer-footer { gap: 5px; }
-  .mh-char-count { display: none; }
-  .mh-composer-footer .mh-button { padding: 8px 13px; }
-  .mh-journal-header { gap: 10px; }
-  .mh-search { width: 110px; }
-  .mh-filter-row { gap: 7px; }
-  .mh-memo { padding: 12px 15px 16px; }
-  .mh-action-bar { padding-bottom: 20px; }
+
+.my-thino input[type="text"].mh-task-add-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border: 1px solid var(--mh-line);
+  background: var(--mh-bg);
+  color: var(--mh-fg);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font: 12px var(--mh-font);
+  box-shadow: none;
+  outline: none;
 }
+
+.my-thino input[type="text"].mh-task-add-input::placeholder {
+  color: var(--mh-faint);
+  opacity: 1;
+}
+
+.my-thino input[type="text"].mh-task-add-input:focus {
+  border-color: var(--mh-accent-border);
+}
+
+.my-thino button.mh-task-add-btn {
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid var(--mh-line);
+  background: var(--mh-soft);
+  color: var(--mh-fg);
+}
+
+/* Mini Activity Calendar (shared with Top Date Picker Popover) */
+.mh-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mh-cal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mh-cal-month-label {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--mh-fg);
+  min-width: 78px;
+  text-align: center;
+}
+
+.my-thino .mh-cal-nav button.mh-icon-button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 4px;
+}
+
+.mh-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.mh-cal-weekday {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--mh-faint);
+  padding: 2px 0 4px;
+}
+
+.mh-cal-blank {
+  height: 28px;
+}
+
+.my-thino button.mh-cal-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 100%;
+  padding: 0;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--mh-muted);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.my-thino button.mh-cal-day:hover {
+  border-color: var(--mh-accent-border);
+  color: var(--mh-fg);
+}
+
+.my-thino button.mh-cal-day.mh-heat-1 {
+  background: color-mix(in srgb, var(--mh-accent) 14%, var(--mh-bg));
+  color: var(--mh-fg);
+}
+
+.my-thino button.mh-cal-day.mh-heat-2 {
+  background: color-mix(in srgb, var(--mh-accent) 30%, var(--mh-bg));
+  color: var(--mh-fg);
+  font-weight: 500;
+}
+
+.my-thino button.mh-cal-day.mh-heat-3 {
+  background: color-mix(in srgb, var(--mh-accent) 52%, var(--mh-bg));
+  color: var(--mh-fg);
+  font-weight: 600;
+}
+
+.my-thino button.mh-cal-day.is-today {
+  border-color: var(--mh-accent);
+}
+
+.my-thino button.mh-cal-day.is-selected {
+  background: var(--mh-accent);
+  color: var(--mh-on-accent);
+  border-color: var(--mh-accent);
+  font-weight: 600;
+}
+
+.my-thino button.mh-open-note {
+  width: 100%;
+  min-height: 36px;
+  background: var(--mh-bg);
+  font-size: 12px;
+  color: var(--mh-muted);
+  border-color: var(--mh-line);
+}
+
+.my-thino button.mh-open-note:hover {
+  color: var(--mh-fg);
+  background: var(--mh-hover);
+}
+
+/* Native Obsidian-Style Wikilink & Tag Suggest Popover */
+.mh-suggest {
+  position: fixed;
+  z-index: 9999;
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-line);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+
+.mh-suggest-list {
+  max-height: 270px;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.mh-suggest-item {
+  padding: 7px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.mh-suggest-item.is-selected {
+  background: var(--mh-soft);
+}
+
+.mh-suggest-title {
+  font-size: 13.5px;
+  color: var(--mh-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mh-suggest-match {
+  color: var(--mh-fg);
+  font-weight: 700;
+}
+
+.mh-suggest-sub {
+  font-size: 11.5px;
+  color: var(--mh-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mh-suggest-empty {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--mh-muted);
+}
+
+.mh-suggest-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--mh-muted);
+  background: var(--mh-soft);
+  border-top: 1px solid var(--mh-line);
+}
+
+/* Empty & Load More */
+.mh-empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--mh-muted);
+  border: 1px dashed var(--mh-line);
+  border-radius: 12px;
+  background: var(--mh-panel);
+}
+
+.mh-empty > svg {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 10px;
+  color: var(--mh-faint);
+}
+
+.mh-empty h3 {
+  font-size: 14px;
+  color: var(--mh-fg);
+  font-weight: 500;
+}
+
+.mh-empty p {
+  font-size: 12px;
+  color: var(--mh-muted);
+  margin: 6px 0 12px;
+}
+
+.my-thino button.mh-load-more {
+  display: flex;
+  margin: 16px auto 8px;
+  color: var(--mh-muted);
+  background: var(--mh-panel);
+  border-color: var(--mh-line);
+  font-size: 12px;
+}
+
+/* Dialogs & Settings */
+.my-thino-dialog {
+  border: 1px solid var(--mh-line);
+  border-radius: 14px;
+  padding: 0;
+  background: var(--mh-panel);
+  color: var(--mh-fg);
+  width: min(580px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+}
+
+.my-thino-dialog::backdrop {
+  background: rgba(15, 14, 20, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.mh-dialog-panel {
+  padding: 22px;
+}
+
+.mh-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.mh-dialog-heading h2 {
+  font-size: 17px;
+}
+
+.mh-delete-preview {
+  background: var(--mh-bg);
+  border: 1px solid var(--mh-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--mh-fg);
+  white-space: pre-wrap;
+  margin: 10px 0;
+}
+
+.mh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.mh-field-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mh-fg);
+}
+
+.my-thino-dialog input.mh-input,
+.my-thino-dialog textarea.mh-input,
+.my-thino-dialog select.mh-select,
+.my-thino-settings input.mh-input,
+.my-thino-settings textarea.mh-input,
+.my-thino-settings select.mh-select,
+.my-thino-capture select.mh-select,
+.my-thino select.mh-select {
+  height: auto;
+  border: 1px solid var(--mh-line);
+  background: var(--mh-bg);
+  color: var(--mh-fg);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 0;
+  width: 100%;
+  font: 13px/1.5 var(--mh-font);
+  box-shadow: none;
+}
+
+.my-thino select.mh-select,
+.my-thino-capture select.mh-select {
+  width: auto;
+}
+
+.my-thino-dialog select.mh-select-full,
+.my-thino-settings select.mh-select-full {
+  width: 100%;
+}
+
+.my-thino-dialog input.mh-input:focus,
+.my-thino-dialog textarea.mh-input:focus,
+.my-thino-dialog select.mh-select:focus,
+.my-thino-settings input.mh-input:focus,
+.my-thino-settings textarea.mh-input:focus,
+.my-thino-settings select.mh-select:focus {
+  border-color: var(--mh-accent);
+  outline: none;
+}
+
+.my-thino-dialog textarea.mh-textarea,
+.my-thino-capture textarea.mh-textarea {
+  display: block;
+  width: 100%;
+  height: auto;
+  resize: vertical;
+  min-height: 140px;
+  font: 14px/1.75 var(--mh-font);
+  border: 1px solid var(--mh-line);
+  border-radius: 8px;
+  background: var(--mh-bg);
+  color: var(--mh-fg);
+  padding: 12px;
+  margin: 12px 0 6px;
+  box-shadow: none;
+}
+
+.mh-capture-context {
+  font-size: 12px;
+  color: var(--mh-muted);
+}
+
+.mh-capture-footer,
+.mh-settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mh-settings-footer {
+  justify-content: flex-end;
+}
+
+.mh-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.mh-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--mh-accent);
+}
+
+.mh-settings-section {
+  border-top: 1px solid var(--mh-line);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+
+.mh-settings-section > p {
+  margin: 6px 0 12px;
+}
+
+.mh-setting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mh-period-setting {
+  display: grid;
+  grid-template-columns: minmax(60px, 1fr) minmax(84px, 1fr) auto minmax(84px, 1fr) 32px;
+  gap: 6px;
+  align-items: center;
+}
+
+.my-thino-dialog .mh-period-setting input,
+.my-thino-settings .mh-period-setting input {
+  width: 100%;
+  font-size: 12px;
+  padding: 7px 6px;
+}
+
+.mh-action-setting {
+  border: 1px solid var(--mh-line);
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.mh-action-setting-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.mh-action-setting textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.mh-quick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.my-thino-dialog button.mh-quick-item {
+  display: flex;
+  width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 11px 12px;
+  gap: 12px;
+  white-space: normal;
+}
+
+.my-thino-dialog button.mh-quick-item:hover {
+  background: var(--mh-accent-soft);
+}
+
+.mh-quick-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  color: var(--mh-accent);
+  background: var(--mh-accent-soft);
+  flex-shrink: 0;
+}
+
+.mh-quick-words {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.mh-quick-words strong {
+  font-weight: 550;
+  font-size: 14px;
+}
+
+.mh-quick-words small {
+  font-size: 12px;
+  color: var(--mh-muted);
+}
+
+.mh-quick-item > svg {
+  color: var(--mh-faint);
+  width: 15px;
+}
+
+/* Responsive: Narrow Desktop / Split Pane / Mobile */
+@container mh-home (max-width: 820px) {
+  .mh-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .mh-main-column,
+  .mh-aside {
+    display: contents;
+  }
+  .mh-composer { order: 1; width: 100%; margin-bottom: 0; }
+  .mh-tasks-card { order: 2; width: 100%; }
+  .mh-journal { order: 3; width: 100%; }
+  .mh-calendar-card { order: 4; width: 100%; }
+  .mh-date-popover {
+    left: 0;
+    right: auto;
+  }
+}
+
+@container mh-home (max-width: 480px) {
+  .mh-topbar {
+    padding: 12px 0;
+    margin-bottom: 14px;
+  }
+  .mh-date-heading {
+    font-size: 16px;
+  }
+  .mh-top-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .mh-date-picker-wrap {
+    flex: 1 1 auto;
+  }
+  .mh-date-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .mh-date-popover {
+    width: min(296px, calc(100vw - 28px));
+  }
+  .mh-composer {
+    padding: 12px;
+  }
+  .mh-composer-label {
+    display: none;
+  }
+  .mh-search-wrap {
+    max-width: none;
+    flex: 1 1 100%;
+  }
+  .mh-memo {
+    padding: 11px 13px 13px;
+  }
+  .mh-memo-actions,
+  .mh-period-inline-edit {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 600px) {
-  .my-thino { padding-left: 18px; padding-right: 18px; }
-  .my-thino-dialog { max-height: calc(100dvh - 24px); width: calc(100% - 20px); }
-  .mh-dialog-panel { padding: 18px; }
-  .mh-dialog-heading h2 { font-size: 17px; }
-  .mh-period-setting { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 7px; padding-bottom: 12px; border-bottom: 1px solid var(--mh-line); }
+  .my-thino {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .my-thino-dialog {
+    max-height: calc(100dvh - 24px);
+    width: calc(100% - 20px);
+  }
+  .mh-dialog-panel {
+    padding: 16px;
+  }
+  .mh-period-setting {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 7px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--mh-line);
+  }
   .mh-period-setting > input:first-child { grid-column: 1 / 3; grid-row: 1; }
   .mh-period-setting > button { grid-column: 3; grid-row: 1; justify-self: end; }
   .mh-period-setting > input:nth-child(2) { grid-column: 1; grid-row: 2; }
   .mh-period-setting > span { grid-column: 2; grid-row: 2; }
   .mh-period-setting > input:nth-child(4) { grid-column: 3; grid-row: 2; }
-  .mh-period-setting input { padding: 8px; }
 }
+
 @media (pointer: coarse) {
-  .my-thino button, .my-thino-dialog button, .my-thino-settings button, .my-thino-capture button { min-height: 44px; }
-  .my-thino .mh-icon-button, .my-thino-dialog .mh-icon-button { min-width: 40px; }
-  .my-thino textarea, .my-thino-dialog textarea, .my-thino-dialog input, .my-thino-dialog select, .my-thino-settings input, .my-thino-settings textarea, .my-thino input, .my-thino select, .my-thino-capture textarea, .my-thino-capture select { font-size: 16px; }
-  .my-thino-dialog .mh-input, .my-thino-dialog .mh-select { min-height: 44px; }
-  .mh-memo-top { margin-bottom: 0; }
+  .my-thino button.mh-button,
+  .my-thino-dialog button.mh-button,
+  .my-thino-settings button.mh-button,
+  .my-thino-capture button.mh-button {
+    min-height: 40px;
+  }
+  .my-thino button.mh-cal-day {
+    height: 34px;
+  }
+  .my-thino textarea,
+  .my-thino-dialog textarea,
+  .my-thino-dialog input,
+  .my-thino-dialog select,
+  .my-thino-settings input,
+  .my-thino-settings textarea,
+  .my-thino-settings select,
+  .my-thino input[type="text"],
+  .my-thino input[type="search"],
+  .my-thino select,
+  .my-thino-capture textarea,
+  .my-thino-capture select {
+    font-size: 16px;
+  }
+  .mh-memo-actions,
+  .mh-period-inline-edit {
+    opacity: 1;
+  }
 }
-@media (prefers-reduced-motion: reduce) { .mh-button { transition: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .my-thino button.mh-button,
+  .mh-progress-fill,
+  .mh-memo {
+    transition: none;
+  }
+}
